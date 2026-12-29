@@ -189,6 +189,10 @@ textarea{min-height:96px;resize:vertical}form .btn{width:100%}#ask form .note{ma
 #get{width:min(520px,calc(100vw - 24px));height:fit-content;max-height:calc(100dvh - 24px);margin:auto;padding:32px;background:var(--milk);color:var(--ink);border-radius:4px}
 #get::backdrop{background:rgba(28,5,13,.6)}
 #get .st{font-size:15px;color:var(--mute);padding:0 40px 18px 0;border-bottom:1px solid var(--rose)}#get .st a{color:var(--red)}
+#code{display:block;padding:0 40px 10px 0;background:none;border-bottom:1px solid var(--rose)}
+#dlpin{display:block;width:170px;min-height:56px;margin-top:10px;font:400 28px/1 Prata,Georgia,serif;text-align:center;letter-spacing:.3em;text-indent:.3em}
+#dlbad{min-height:1.6em;margin-top:6px;font-size:15px;color:var(--red)}
+#get.solo .who,#get.solo #getsee{display:none}#get.solo .st,#get.solo #code{border:0;padding-bottom:0}
 #get .who{display:grid;grid-template-columns:112px minmax(0,1fr);gap:22px;margin:22px 0}
 #get img{position:static;width:112px;height:141px;object-fit:cover;border-radius:4px;margin:0}
 #get h3{line-height:1.2}#get .who p{font-size:16px;margin-top:10px}#get .btn{width:100%}
@@ -196,6 +200,7 @@ textarea{min-height:96px;resize:vertical}form .btn{width:100%}#ask form .note{ma
 @media(max-width:520px){#get{padding:22px 20px}#get .who{grid-template-columns:84px minmax(0,1fr);gap:16px}#get img{width:84px;height:106px}#get h3{font-size:21px}}
 </style>
 <dialog id="get" aria-labelledby="getname"><button id="getx" aria-label="Закрыть">×</button>
+<form id="code"><label for="dlpin">Введите ПИН-код, чтобы скачать</label><input id="dlpin" type="text" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*"><p id="dlbad" role="alert"></p></form>
 <p class="st" role="status"><span id="getst"></span> <a id="again" hidden>Скачать ещё раз</a></p>
 <div class="who"><img src="img/me.jpg" alt="Батырхан Сеитханов"><div><h3 id="getname">Меня зовут Батырхан</h3>
 <p><span id="getwhat">Эту презентацию</span> собрали мои ИИ-агенты. Такие же агенты могут каждый день делать ролики и посты для вашего проекта.</p></div></div>
@@ -207,7 +212,7 @@ textarea{min-height:96px;resize:vertical}form .btn{width:100%}#ask form .note{ma
 <script>
 {
 // ← НАСТРОЙКИ: номер WhatsApp только цифрами и ник Telegram без @ (пусто = не показывать), ПИН-код из 4 цифр
-const WHATSAPP='77078798265',TELEGRAM='',PIN='2525';
+const WHATSAPP='77078798265',TELEGRAM='',PIN='2525',DLPIN='2324'; // PIN: вход на сайт, DLPIN: скачивание файлов
 const $=i=>document.getElementById(i),N=20;
 const names=['Обложка','Проблема','Воздух Алматы','Полка в июле','Полка в январе','Как работает агент','Прототип','Ноу-хау','Почему сейчас','Рынок Казахстана','Спрос в мире','Конкуренты','Экономика программы','Запас прочности','Цель по выручке','Выход на рынки','План на 12 месяцев','Основательница','Предложение инвестору','Вопросы инвесторов'];
 const src=i=>`slides/${String(i+1).padStart(2,'0')}.webp`;
@@ -257,11 +262,21 @@ let told=false,idle=0;const hi=$('hello'),quit=()=>{told=true;hi.hidden=true};
 const tell=()=>{if(told||document.body.matches('.lock,.inv')||$('zoom').open)return;told=true;
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});vids.forEach(v=>{if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen()});hi.hidden=false};
 vids.forEach(v=>v.addEventListener('ended',tell));$('bye').onclick=$('see').onclick=quit;
-// первое скачивание каждого файла (видео, презентация, короткий ролик): окно с автором, файл сам начинает скачиваться через полторы секунды; дальше обычные ссылки
-const met={},box=$('get');
-document.querySelectorAll('.dl').forEach(a=>a.addEventListener('click',e=>{const f=a.getAttribute('href');if(met[f]||window.claude?.use||document.body.matches('.inv'))return;
- e.preventDefault();met[f]=true;quit();$('getwhat').textContent={'pitch.mp4':'Это видео','story.mp4':'Этот ролик'}[f]||'Эту презентацию';$('again').hidden=true;$('again').href=a.href;$('again').download=a.download;$('getst').textContent='Готовлю файл, скачивание начнётся само.';box.showModal();
- setTimeout(()=>{a.click();$('getst').textContent='Файл скачивается.';$('again').hidden=false},1500)}));
+// скачивание: ПИН-код один раз за посещение, при первом скачивании каждого файла рядом показываем автора (кроме #investor)
+let open=!!window.claude?.use,cur=null;const met={},box=$('get'),dls=[...document.querySelectorAll('.dl')];
+const send=ms=>{const a=cur;$('code').hidden=true;$('getst').parentNode.hidden=false;$('again').hidden=true;$('getst').textContent='Готовлю файл, скачивание начнётся само.';
+ setTimeout(()=>{a.click();$('getst').textContent='Файл скачивается.';$('again').href=a.href;$('again').download=a.download;$('again').hidden=false},ms)};
+if(!open)dls.forEach(a=>{a.dataset.f=a.getAttribute('href');a.removeAttribute('href');a.tabIndex=0;a.setAttribute('role','button');a.addEventListener('keydown',e=>{if(!a.href&&(e.key==='Enter'||e.key===' ')){e.preventDefault();a.click()}})});
+dls.forEach(a=>a.addEventListener('click',e=>{const f=a.dataset.f,inv=document.body.matches('.inv');if(!f||open&&(met[f]||inv))return;
+ e.preventDefault();cur=a;box.classList.toggle('solo',inv);if(!inv){met[f]=true;quit()}
+ $('getwhat').textContent={'pitch.mp4':'Это видео','story.mp4':'Этот ролик'}[f]||'Эту презентацию';
+ $('code').hidden=open;$('getst').parentNode.hidden=!open;$('dlpin').value=$('dlbad').textContent='';box.showModal();
+ if(open)send(1500);else $('dlpin').focus()}));
+$('code').onsubmit=e=>e.preventDefault();
+$('dlpin').oninput=e=>{const x=e.target.value=e.target.value.replace(/\D/g,'');$('dlbad').textContent='';if(x.length<4)return;
+ if(x!==DLPIN){e.target.value='';$('dlbad').textContent='Код не подошёл, попробуйте ещё раз';return}
+ open=true;e.target.blur();dls.forEach(a=>a.href=a.dataset.f);send(600)};
+vids.forEach(v=>{v.setAttribute('controlslist','nodownload');v.addEventListener('contextmenu',e=>e.preventDefault())});
 $('getx').onclick=$('getsee').onclick=()=>box.close();box.addEventListener('click',e=>{if(e.target===box)box.close()});
 deck.addEventListener('scroll',()=>{if(at===N-1)setTimeout(tell,3000)});
 setInterval(()=>{if(told||document.hidden||document.body.matches('.lock'))return;idle=vids.some(v=>!v.paused)?0:idle+1;if(idle>=40)tell()},1000);
