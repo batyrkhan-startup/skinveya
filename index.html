@@ -57,6 +57,7 @@ h1{font-size:clamp(32px,4vw,52px);line-height:1.08}
 <p class="lead">SkinVeya смотрит на кожу, средства на полке и погоду в городе и собирает программу на сегодня. Сауле Худайбергенова, основательница, Алматы.</p>
 <p class="note">Видео 4 минуты 14 секунд. Голос и фото созданы ИИ.</p></div>
 <div class="acts"><a class="btn dl" href="pitch.mp4" download="SkinVeya_pitch.mp4">Скачать видео, 21 МБ</a><a class="btn line dl" href="SkinVeya_presentation.pdf" download="SkinVeya_presentation.pdf">Скачать презентацию, PDF</a><a class="btn line" href="#slides">Листать слайды</a></div></div>
+<p class="by sell">Слайды, голос и видео сделали ИИ-агенты Батырхана Сеитханова. <a href="#offer">Что они могут делать для вас</a></p>
 </div></header>
 
 <style>
@@ -96,7 +97,7 @@ dialog button{position:fixed;right:14px;top:14px;z-index:1;min-width:48px;min-he
 
 <style>
 .ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
-.ba img{width:100%;height:auto;border-radius:4px}
+.ba img{width:100%;height:auto;aspect-ratio:16/9;border-radius:4px}
 .made{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px;padding:0;list-style:none}
 .made b{display:block;font:400 clamp(38px,5vw,64px)/1 Prata,Georgia,serif;color:var(--rose);margin-bottom:8px}
 @media(max-width:760px){.ba{grid-template-columns:minmax(0,1fr)}}
@@ -170,6 +171,20 @@ textarea{min-height:96px;resize:vertical}form .btn{width:100%}#ask form .note{ma
 <p class="note">Сайт ничего не сохраняет: данные уходят только в ваше сообщение.</p>
 </form></div></section>
 
+<style>
+.by{margin-top:28px;padding-top:18px;border-top:1px solid rgba(235,201,191,.3);max-width:none;color:var(--rose)}.by a{color:var(--milk);font-weight:700;text-underline-offset:4px}
+@media(max-width:860px){.by{margin-left:max(5vw,20px);margin-right:max(5vw,20px)}}
+#hello{position:fixed;right:24px;bottom:24px;z-index:5;width:min(400px,calc(100vw - 24px));display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:20px;background:var(--milk);color:var(--ink);border-radius:4px;box-shadow:0 12px 44px rgba(28,5,13,.38);animation:up .6s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+#hello img{width:72px;height:90px;object-fit:cover;border-radius:4px}#hello b{display:block;font:400 21px/1.2 Prata,Georgia,serif;padding-right:36px}
+#hello p{font-size:15px;line-height:1.45;margin:8px 0 14px}#hello .btn{min-height:46px;padding:10px 18px;font-size:15px}
+#bye{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:24px;cursor:pointer}
+@media(max-width:520px){#hello{right:12px;bottom:12px;padding:16px}}
+</style>
+<aside id="hello" class="sell" aria-label="Сообщение от автора" hidden><img src="img/me.jpg" alt=""><div><b>Пара слов от автора</b>
+<p>Я Батырхан. Эту презентацию собрали мои ИИ-агенты. Они могут каждый день делать ролики и посты для вашего проекта.</p>
+<a class="btn" id="see" href="#offer">Посмотреть предложение</a></div><button id="bye" aria-label="Закрыть">×</button></aside>
+
 <style>footer{padding:28px max(5vw,20px) 40px;font-size:14px;color:var(--mute)}footer p{max-width:1240px;margin:auto}</style>
 <footer><p>SkinVeya, Алматы, 2026. Цифры выручки в презентации: цели финансовой модели, а не результат. SkinVeya не ставит диагнозов.</p></footer>
 
@@ -221,6 +236,15 @@ const link=()=>{const n=$('name').value.trim(),t=$('task').value.trim();
  $('send').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`};
 $('lead').addEventListener('input',link);$('lead').addEventListener('change',link);
 $('lead').addEventListener('submit',e=>{e.preventDefault();link();$('send').click()});
+// карточка от автора: один раз, после видео, последнего слайда, скачивания или 40 секунд без видео; не нужна, если предложение уже увидели
+let told=false,idle=0;const hi=$('hello'),quit=()=>{told=true;hi.hidden=true};
+const tell=()=>{if(told||document.body.matches('.lock,.inv')||$('zoom').open)return;told=true;
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});vids.forEach(v=>{if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen()});hi.hidden=false};
+vids.forEach(v=>v.addEventListener('ended',tell));$('bye').onclick=$('see').onclick=quit;
+document.querySelectorAll('.dl').forEach(a=>a.addEventListener('click',()=>setTimeout(tell,2500)));
+deck.addEventListener('scroll',()=>{if(at===N-1)setTimeout(tell,3000)});
+setInterval(()=>{if(told||document.hidden||document.body.matches('.lock'))return;idle=vids.some(v=>!v.paused)?0:idle+1;if(idle>=40)tell()},1000);
+new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))quit()},{rootMargin:'0px 0px -35% 0px'}).observe($('offer'));
 // ссылка с #investor в конце показывает только презентацию и видео, без предложения услуг
 const mode=()=>{if(location.hash==='#investor')document.body.classList.add('inv')};
 mode();addEventListener('hashchange',mode);mark();link();
