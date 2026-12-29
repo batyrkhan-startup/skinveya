@@ -185,6 +185,22 @@ textarea{min-height:96px;resize:vertical}form .btn{width:100%}#ask form .note{ma
 <p>Я Батырхан. Эту презентацию собрали мои ИИ-агенты. Они могут каждый день делать ролики и посты для вашего проекта.</p>
 <a class="btn" id="see" href="#offer">Посмотреть предложение</a></div><button id="bye" aria-label="Закрыть">×</button></aside>
 
+<style>
+#get{width:min(520px,calc(100vw - 24px));height:fit-content;max-height:calc(100dvh - 24px);margin:auto;padding:32px;background:var(--milk);color:var(--ink);border-radius:4px}
+#get::backdrop{background:rgba(28,5,13,.6)}
+#get .st{font-size:15px;color:var(--mute);padding:0 40px 18px 0;border-bottom:1px solid var(--rose)}#get .st a{color:var(--red)}
+#get .who{display:grid;grid-template-columns:112px minmax(0,1fr);gap:22px;margin:22px 0}
+#get img{position:static;width:112px;height:141px;object-fit:cover;border-radius:4px;margin:0}
+#get h3{line-height:1.2}#get .who p{font-size:16px;margin-top:10px}#get .btn{width:100%}
+#get button{position:absolute;right:8px;top:8px;min-width:44px;min-height:44px;background:none;color:var(--mute)}
+@media(max-width:520px){#get{padding:22px 20px}#get .who{grid-template-columns:84px minmax(0,1fr);gap:16px}#get img{width:84px;height:106px}#get h3{font-size:21px}}
+</style>
+<dialog id="get" aria-labelledby="getname"><button id="getx" aria-label="Закрыть">×</button>
+<p class="st" role="status"><span id="getst"></span> <a id="again" hidden>Скачать ещё раз</a></p>
+<div class="who"><img src="img/me.jpg" alt="Батырхан Сеитханов"><div><h3 id="getname">Меня зовут Батырхан</h3>
+<p>Файл, который вы скачиваете, собрали мои ИИ-агенты. Такие же агенты могут каждый день делать ролики и посты для вашего проекта.</p></div></div>
+<a class="btn" id="getsee" href="#offer">Посмотреть предложение</a></dialog>
+
 <style>footer{padding:28px max(5vw,20px) 40px;font-size:14px;color:var(--mute)}footer p{max-width:1240px;margin:auto}</style>
 <footer><p>SkinVeya, Алматы, 2026. Цифры выручки в презентации: цели финансовой модели, а не результат. SkinVeya не ставит диагнозов.</p></footer>
 
@@ -241,7 +257,12 @@ let told=false,idle=0;const hi=$('hello'),quit=()=>{told=true;hi.hidden=true};
 const tell=()=>{if(told||document.body.matches('.lock,.inv')||$('zoom').open)return;told=true;
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});vids.forEach(v=>{if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen()});hi.hidden=false};
 vids.forEach(v=>v.addEventListener('ended',tell));$('bye').onclick=$('see').onclick=quit;
-document.querySelectorAll('.dl').forEach(a=>a.addEventListener('click',()=>setTimeout(tell,2500)));
+// первое скачивание: окно с автором, файл сам начинает скачиваться через полторы секунды; дальше обычные ссылки
+let met=false;const box=$('get');
+document.querySelectorAll('.dl').forEach(a=>a.addEventListener('click',e=>{if(met||window.claude?.use||document.body.matches('.inv'))return;
+ e.preventDefault();met=true;quit();$('again').hidden=true;$('again').href=a.href;$('again').download=a.download;$('getst').textContent='Готовлю файл, скачивание начнётся само.';box.showModal();
+ setTimeout(()=>{a.click();$('getst').textContent='Файл скачивается.';$('again').hidden=false},1500)}));
+$('getx').onclick=$('getsee').onclick=()=>box.close();box.addEventListener('click',e=>{if(e.target===box)box.close()});
 deck.addEventListener('scroll',()=>{if(at===N-1)setTimeout(tell,3000)});
 setInterval(()=>{if(told||document.hidden||document.body.matches('.lock'))return;idle=vids.some(v=>!v.paused)?0:idle+1;if(idle>=40)tell()},1000);
 new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))quit()},{rootMargin:'0px 0px -35% 0px'}).observe($('offer'));
