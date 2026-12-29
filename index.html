@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>SkinVeya: презентация и видео</title>
+<meta name="claude:search" content="Открывается по ПИН-коду. Сайт-презентация SkinVeya, ИИ-агента по уходу за кожей. Здесь видео с рассказом по слайдам, 20 слайдов для листания и короткий вертикальный ролик. Ниже показано, как это сделали ИИ-агенты, кто автор как скачать файлы и оставить заявку через WhatsApp. Винный, фарфоровый и алый цвета, крупные фотографии.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Презентация SkinVeya с видео. Как её собрали ИИ-агенты и как заказать такое же.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Prata&display=swap">
+<style>
+:root{--wine:#3a0d1c;--red:#a81e3a;--petal:#f0dcd4;--milk:#fbf5f2;--ink:#2a0a14;--mute:#74505b;--rose:#ebc9bf}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;color-scheme:light;background:var(--milk);color:var(--ink);font:17px/1.55 Manrope,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Prata,Georgia,serif;font-weight:400;margin:0;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,50px)}h3{font-size:24px}
+p{margin:0;max-width:64ch}img,video{display:block;max-width:100%}
+.band{padding:clamp(48px,7vw,104px) max(5vw,20px)}.in{max-width:1240px;margin:auto}
+.wine{background:var(--wine);color:var(--milk)}.petal{background:var(--petal)}
+.lead{font-size:clamp(18px,1.7vw,21px);margin-top:18px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}.wine .note{color:var(--rose)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;background:var(--red);color:#fff;border:0;border-radius:4px;font:700 17px/1.2 Manrope,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#8d152e}.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid #d8a095;outline-offset:3px}
+video{width:100%;background:#1c050d;border-radius:4px}
+.inv .sell{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="lock">
+
+<style>
+.lock{overflow:hidden}.lock>:not(#gate){display:none!important}body:not(.lock)>#gate{display:none}
+#gate{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;background:var(--wine);color:var(--milk)}
+#gate strong{font:400 clamp(48px,12vw,84px)/1 Prata,Georgia,serif}
+#gate label{font-weight:400;justify-items:center;gap:14px}
+#pin{width:220px;min-height:68px;font:400 36px/1 Prata,Georgia,serif;text-align:center;letter-spacing:.35em;text-indent:.35em;background:none;color:var(--milk);border:0;border-bottom:2px solid var(--rose);border-radius:0}
+#bad{min-height:1.5em;color:var(--rose)}
+</style>
+<div id="gate"><strong>SkinVeya</strong><label>Введите ПИН-код<input id="pin" type="text" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" autofocus></label>
+<p id="bad" role="alert"></p></div>
+
+<style>
+.hero{padding-top:clamp(12px,2vw,28px)}
+.show{position:relative;width:min(100%,calc((100svh - 170px)*16/9));min-width:min(100%,560px);margin:auto}
+#sound{position:absolute;left:clamp(10px,2vw,24px);top:clamp(10px,2vw,24px);min-height:40px;padding:8px 14px;font-size:14px;box-shadow:0 2px 10px rgba(28,5,13,.45)}
+.hero .txt{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:20px clamp(28px,5vw,80px);align-items:end;margin-top:clamp(24px,3vw,40px)}
+h1{font-size:clamp(32px,4vw,52px);line-height:1.08}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){.hero{padding-left:0;padding-right:0}.show{min-width:0;width:100%}.show video{border-radius:0}.hero .txt{grid-template-columns:minmax(0,1fr);padding:0 max(5vw,20px)}.acts .btn{width:100%}}
+</style>
+<header class="band wine hero"><div class="in">
+<div class="show"><video id="pitch" controls playsinline preload="auto" poster="img/pitch.jpg" src="pitch.mp4" aria-label="Презентация SkinVeya с голосом"></video><button class="btn" id="sound" hidden>Включить звук</button></div>
+<div class="txt"><div><h1>Личный уход за кожей на каждый день</h1>
+<p class="lead">SkinVeya смотрит на кожу, средства на полке и погоду в городе и собирает программу на сегодня. Сауле Худайбергенова, основательница, Алматы.</p>
+<p class="note">Видео 4 минуты 14 секунд. Голос и фото созданы ИИ.</p></div>
+<div class="acts"><a class="btn dl" href="pitch.mp4" download="SkinVeya_pitch.mp4">Скачать видео, 21 МБ</a><a class="btn line dl" href="SkinVeya_presentation.pdf" download="SkinVeya_presentation.pdf">Скачать презентацию, PDF</a><a class="btn line" href="#slides">Листать слайды</a></div></div>
+</div></header>
+
+<style>
+#deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:32px;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+#deck button{flex:0 0 100%;scroll-snap-align:center;padding:0;border:0;background:none;cursor:zoom-in}
+#deck img{width:100%;height:auto;border-radius:4px;box-shadow:inset 0 0 0 1px var(--petal)}
+.nav{display:flex;align-items:center;gap:12px;margin-top:16px}
+.nav button{width:52px;height:52px;border:0;border-radius:50%;background:var(--ink);color:#fff;font-size:22px;cursor:pointer}
+.nav button:disabled{opacity:.3;cursor:default}#num{font-weight:700;min-width:80px;text-align:center}
+#bar{flex:1;height:3px;background:var(--petal)}#bar i{display:block;height:100%;width:5%;background:var(--red);transition:width .25s}
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#1c050d;overflow:auto}
+dialog img{max-width:none;width:max(100vw,980px);height:auto;margin:auto;position:relative;top:max(0px,calc((100dvh - max(56.25vw,551px))/2))}
+dialog button{position:fixed;right:14px;top:14px;z-index:1;min-width:48px;min-height:48px;border:0;border-radius:50%;background:var(--red);color:#fff;font-size:24px;cursor:pointer}
+</style>
+<section class="band" id="slides"><div class="in">
+<h2>Презентация: 20 слайдов</h2>
+<p class="lead">Проблема, продукт, рынок, экономика и план на 12 месяцев. Нажмите на слайд, чтобы увеличить.</p>
+<div id="deck" tabindex="0" role="group" aria-label="Слайды презентации"></div>
+<div class="nav"><button id="prev" aria-label="Предыдущий слайд">‹</button><span id="num" aria-live="polite">1 из 20</span><button id="next" aria-label="Следующий слайд">›</button><div id="bar"><i></i></div></div>
+<div class="acts" style="margin-top:28px"><a class="btn dl" href="SkinVeya_presentation.pdf" download="SkinVeya_presentation.pdf">Скачать презентацию, PDF 4,6 МБ</a></div>
+</div></section>
+<dialog id="zoom" aria-label="Слайд крупно"><button id="shut" aria-label="Закрыть">×</button><img id="big" alt=""></dialog>
+
+<style>
+#story .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,6vw,96px);align-items:center}
+#story video{max-width:380px;margin:auto;aspect-ratio:9/16}
+@media(max-width:760px){#story .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band petal" id="story"><div class="in">
+<div><h2>То же самое за полторы минуты</h2>
+<p class="lead">Вертикальный ролик с субтитрами. Его удобно отправить в WhatsApp перед встречей: суть понятна даже без звука.</p>
+<p class="note">1 минута 38 секунд. Голос и модели на фото созданы ИИ.</p>
+<div class="acts" style="margin-top:28px"><a class="btn dl" href="story.mp4" download="SkinVeya_video.mp4">Скачать ролик, 19 МБ</a></div></div>
+<video controls playsinline preload="metadata" poster="img/story.jpg" src="story.mp4" aria-label="Короткий ролик о SkinVeya"></video>
+</div></section>
+
+<style>
+.ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.ba img{width:100%;height:auto;border-radius:4px}
+.made{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px;padding:0;list-style:none}
+.made b{display:block;font:400 clamp(38px,5vw,64px)/1 Prata,Georgia,serif;color:var(--rose);margin-bottom:8px}
+@media(max-width:760px){.ba{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band wine sell" id="how"><div class="in">
+<h2>Всё, что вы сейчас посмотрели, собрали ИИ-агенты</h2>
+<p class="lead">Агенты нашли цифры с источниками, собрали презентацию, создали фотографии, написали речь, озвучили её и смонтировали видео. Человек ставил задачу и принимал решения.</p>
+<div class="ba"><img src="slides/05.webp" alt="Слайд: та же полка в январе" loading="lazy"><img src="slides/10.webp" alt="Слайд: рынок Казахстана" loading="lazy"><img src="slides/15.webp" alt="Слайд: цель по выручке" loading="lazy"></div>
+<ul class="made"><li><b>20</b>слайдов</li><li><b>2</b>видео с озвучкой</li><li><b>1</b>день работы</li></ul>
+</div></section>
+
+<style>
+#who .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,5vw,80px);align-items:start}
+#who .me{width:100%;height:auto;border-radius:4px}
+dl{margin:32px 0 0}dl div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px;padding:16px 0;border-top:1px solid #d8a095}
+#who dd a{color:var(--red)}
+dt{font:400 24px/1.2 Prata,Georgia,serif;color:var(--red)}dd{margin:0}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px;align-items:start}
+.docs button{padding:0;border:0;background:none;text-align:left;font:inherit;font-size:14px;line-height:1.35;color:var(--mute);cursor:zoom-in}
+.docs img{width:100%;aspect-ratio:10/7;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px var(--petal);margin-bottom:8px}
+@media(max-width:760px){#who .in{grid-template-columns:minmax(0,1fr)}#who .me{max-width:300px}dl div{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band sell" id="who"><div class="in">
+<img class="me" src="img/me.jpg" width="700" height="882" alt="Батырхан Сеитханов" loading="lazy">
+<div><h2>Меня зовут Батырхан Сеитханов, я строю контент-заводы</h2>
+<p class="lead">Основатель TEKLA AI, Алматы. Контент-завод на ИИ-агентах может выпускать до 100 роликов в день: агенты пишут сценарии, озвучивают и монтируют, вы одобряете.</p>
+<dl>
+<div><dt>500+ встреч</dt><dd>со стартапами провёл как трекер Astana Hub в 2020–2022 годах</dd></div>
+<div><dt>90% операционки</dt><dd>автоматизировал в своём бизнесе пластиковых окон taraz-okna</dd></div>
+<div><dt>Stanford, 2021</dt><dd>ментор хакатона TreeHacks</dd></div>
+<div><dt>3 призовых места</dt><dd>Astana Innovations Challenge 2020, KZ Talents by Seedstars 2020, YICGG 2019 в Джакарте</dd></div>
+<div><dt>Сайты в работе</dt><dd><a href="https://batyrkhan-startup.github.io/rage-room-404/" target="_blank" rel="noopener">Rage Room 404</a>, <a href="https://batyrkhan-startup.github.io/kinesiolog-almaty/" target="_blank" rel="noopener">кинезиолог с 3D-анатомией</a>, <a href="https://batyrkhan-startup.github.io/" target="_blank" rel="noopener">моё полное резюме</a></dd></div>
+</dl>
+<div class="docs" id="docs">
+<button><img src="img/diploma-nu.jpg" alt="Диплом Назарбаев Университета" loading="lazy">Назарбаев Университет, бакалавр экономики</button>
+<button><img src="img/cert-astana.jpg" alt="Сертификат школы трекеров Astana Hub" loading="lazy">Школа трекеров Astana Hub</button>
+<button><img src="img/cert-pu.jpg" alt="Сертификат Product University" loading="lazy">Product University, продакт-менеджмент</button>
+</div></div>
+</div></section>
+
+<style>
+#offer a{color:inherit}.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:36px}
+.svc div{border-top:2px solid var(--red);padding-top:18px}.svc p{margin-top:10px}
+@media(max-width:860px){.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band petal sell" id="offer"><div class="in">
+<h2>Построю контент-завод: до 100 роликов в день</h2>
+<div class="svc">
+<div><h3>Контент-завод</h3><p>Агенты ищут темы, пишут сценарии и посты, озвучивают и монтируют ролики, готовят публикации по расписанию. Выходит только то, что вы одобрили.</p></div>
+<div><h3>ИИ-агенты для бизнеса</h3><p>Отвечают клиентам в WhatsApp и Instagram, записывают на услугу, передают заявки менеджеру и присылают вам отчёт.</p></div>
+<div><h3>Презентация и видео для инвестора</h3><p>То, что вы видели на этой странице: проверенные цифры, дизайн, речь, озвучка и сайт, который можно отправить одной ссылкой.</p></div>
+</div></div></section>
+
+<style>
+#ask .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px);align-items:start}
+form{background:var(--milk);color:var(--ink);padding:clamp(20px,3vw,36px);border-radius:4px;display:grid;gap:18px}
+label{display:grid;gap:6px;font-weight:600}input,select,textarea{font:400 16px/1.4 Manrope,Arial,sans-serif;width:100%;min-height:50px;padding:12px 14px;border:1px solid #b98f86;border-radius:4px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}form .btn{width:100%}#ask form .note{margin:0;color:var(--mute)}
+#ask ol{margin:28px 0 0;padding-left:22px;display:grid;gap:10px}
+@media(max-width:860px){#ask .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band wine sell" id="ask"><div class="in">
+<div><h2>Расскажите о задаче, и обсудим её в WhatsApp</h2>
+<ol><li>Заполните три поля и нажмите кнопку.</li><li>Откроется WhatsApp с готовым сообщением, останется отправить.</li><li>Я уточню детали и назову состав работ, срок и цену.</li></ol>
+<p class="note">Или напишите сами: WhatsApp <span id="tel"></span><span id="tgline" hidden>, Telegram <a id="tg" target="_blank" rel="noopener" style="color:inherit"></a></span>, batyrkhan.seitkhanov@gmail.com</p></div>
+<form id="lead" autocomplete="on">
+<label>Как вас зовут<input id="name" name="name" autocomplete="given-name" maxlength="60"></label>
+<label>Что нужно<select id="need" name="need"><option>Контент-завод</option><option>ИИ-агенты для бизнеса</option><option>Презентация и видео для инвестора</option><option>Пока не знаю, нужен совет</option></select></label>
+<label>Чем занимаетесь и какая задача<textarea id="task" name="task" maxlength="600"></textarea></label>
+<a class="btn" id="send" target="_blank" rel="noopener" href="#ask">Отправить заявку в WhatsApp</a>
+<p class="note">Сайт ничего не сохраняет: данные уходят только в ваше сообщение.</p>
+</form></div></section>
+
+<style>footer{padding:28px max(5vw,20px) 40px;font-size:14px;color:var(--mute)}footer p{max-width:1240px;margin:auto}</style>
+<footer><p>SkinVeya, Алматы, 2026. Цифры выручки в презентации: цели финансовой модели, а не результат. SkinVeya не ставит диагнозов.</p></footer>
+
+<script>
+{
+// ← НАСТРОЙКИ: номер WhatsApp только цифрами и ник Telegram без @ (пусто = не показывать), ПИН-код из 4 цифр
+const WHATSAPP='77078798265',TELEGRAM='',PIN='2525';
+const $=i=>document.getElementById(i),N=20;
+const names=['Обложка','Проблема','Воздух Алматы','Полка в июле','Полка в январе','Как работает агент','Прототип','Ноу-хау','Почему сейчас','Рынок Казахстана','Спрос в мире','Конкуренты','Экономика программы','Запас прочности','Цель по выручке','Выход на рынки','План на 12 месяцев','Основательница','Предложение инвестору','Вопросы инвесторов'];
+const src=i=>`slides/${String(i+1).padStart(2,'0')}.webp`;
+$('deck').innerHTML=names.map((n,i)=>`<button data-i="${i}" aria-label="Увеличить слайд ${i+1}: ${n}"><img src="${src(i)}" width="1600" height="900" alt="Слайд ${i+1}: ${n}"${i>1?' loading="lazy"':''}></button>`).join('');
+const deck=$('deck');let at=0;
+const mark=()=>{$('num').textContent=`${at+1} из ${N}`;$('bar').firstChild.style.width=(at+1)/N*100+'%';$('prev').disabled=!at;$('next').disabled=at===N-1};
+const go=i=>{i=Math.max(0,Math.min(N-1,i));deck.scrollTo({left:deck.children[i].offsetLeft-deck.children[0].offsetLeft,behavior:'smooth'})};
+deck.addEventListener('scroll',()=>{const k=Math.round(deck.scrollLeft/(deck.clientWidth+16));if(k!==at){at=k;mark()}});
+$('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
+deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(at+(e.key==='ArrowRight'?1:-1))}});
+const zoom=im=>{$('big').src=im.src;$('big').alt=im.alt;$('zoom').showModal()};
+deck.onclick=e=>{const b=e.target.closest('button');if(b)zoom(b.firstChild)};
+$('docs').onclick=e=>{const b=e.target.closest('button');if(b)zoom(b.querySelector('img'))};
+$('shut').onclick=$('big').onclick=()=>$('zoom').close();
+const vids=[...document.querySelectorAll('video')];vids.forEach(v=>v.addEventListener('play',()=>vids.forEach(o=>o!==v&&o.pause())));
+$('tel').textContent='+'+WHATSAPP.replace(/^(\d)(\d{3})(\d{3})(\d{2})(\d{2})$/,'$1 $2 $3 $4 $5');
+if(TELEGRAM){$('tg').textContent='@'+TELEGRAM;$('tg').href='https://t.me/'+TELEGRAM;$('tgline').hidden=false}
+// видео включается само; если браузер не даёт звук без нажатия, показываем кнопку
+const pv=$('pitch'),snd=$('sound');
+const start=async()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches){pv.autoplay=false;pv.pause();pv.muted=false;return}
+ pv.muted=false;try{await pv.play()}catch{pv.muted=true;snd.hidden=false;try{await pv.play()}catch{}}};
+// звук включает кнопка, а также первое нажатие или клавиша, пока видео на экране
+const loud=()=>{if(!pv.muted)return;if(pv.currentTime<20)pv.currentTime=0;pv.muted=false;snd.hidden=true;pv.play().catch(()=>{})};
+snd.onclick=loud;
+pv.addEventListener('click',e=>{if(pv.muted&&e.offsetY<pv.clientHeight-60){e.preventDefault();loud()}});
+const first=e=>{const r=pv.getBoundingClientRect();if(!pv.muted||pv.paused||r.bottom<80||e.target.closest?.('a,button,video,input,select,textarea'))return;loud()};
+addEventListener('click',first);addEventListener('keydown',e=>{if(e.key.length===1||e.key==='Enter'||e.key.startsWith('Arrow'))first(e)});
+pv.addEventListener('volumechange',()=>{snd.hidden=!pv.muted});
+// вход по ПИН-коду: ввод кода считается нажатием, поэтому видео сразу идёт со звуком
+$('pin').addEventListener('input',e=>{const x=e.target.value=e.target.value.replace(/\D/g,'');$('bad').textContent='';if(x.length<4)return;
+ if(x!==PIN){e.target.value='';$('bad').textContent='Код не подошёл, попробуйте ещё раз';return}
+ e.target.blur();document.body.classList.remove('lock');scrollTo(0,0);start()});
+// скачивание: на обычном хостинге работает ссылка, внутри Claude через разрешение страницы
+let save=null;window.claude?.use?.('downloads').then(x=>save=x).catch(()=>{});
+document.querySelectorAll('.dl').forEach(a=>a.addEventListener('click',async e=>{if(!window.claude?.use)return;e.preventDefault();
+ const was=a.textContent,say=t=>{a.textContent=t;setTimeout(()=>a.textContent=was,4000)};if(a.dataset.busy)return;
+ if(!save)return say('Скачивание здесь недоступно');
+ a.dataset.busy=1;a.textContent='Готовлю файл…';
+ try{const r=await fetch(a.getAttribute('href'));if(!r.ok)throw 0;await save.save({filename:a.download,data:await r.blob()});say('Готово')}catch{say('Не скачалось, нажмите ещё раз')}delete a.dataset.busy}));
+const link=()=>{const n=$('name').value.trim(),t=$('task').value.trim();
+ const m=`Здравствуйте, Батырхан! Пишу с сайта SkinVeya.${n?`\nМеня зовут ${n}.`:''}\nМне нужно: ${$('need').value}.${t?`\nО задаче: ${t}`:''}`;
+ $('send').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`};
+$('lead').addEventListener('input',link);$('lead').addEventListener('change',link);
+$('lead').addEventListener('submit',e=>{e.preventDefault();link();$('send').click()});
+// ссылка с #investor в конце показывает только презентацию и видео, без предложения услуг
+const mode=()=>{if(location.hash==='#investor')document.body.classList.add('inv')};
+mode();addEventListener('hashchange',mode);mark();link();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
